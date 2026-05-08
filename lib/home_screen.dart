@@ -19,13 +19,11 @@ class _HomeScreenState extends State<HomeScreen> {
           OrderScreen(),
           CartScreen(),
           OrderScreen(),
-        
       ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
       //drawer: DrawerWidget(),
       body: pages[currentIndex],
       bottomNavigationBar: BottomnavigationbarWidget(

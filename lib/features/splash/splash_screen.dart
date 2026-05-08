@@ -12,23 +12,27 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  final user = FirebaseAuth.instance.currentUser;
   @override
   void initState() {
     super.initState();
-
+    print(FirebaseAuth.instance.currentUser);
     Future.delayed(const Duration(seconds: 3), () {
       if (!mounted) return;
-      
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(
-          builder: (context) => user == null ? const LoginPage() : const HomeScreen(),
-        ),
-      );
+      FirebaseAuth.instance.authStateChanges().listen((user) {
+        if (user == null) {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (_) => const LoginPage()),
+          );
+        } else {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (_) => const HomeScreen()),
+          );
+        }
+      });
     });
   }
-
   @override
   Widget build(BuildContext context) {
     return const Scaffold(

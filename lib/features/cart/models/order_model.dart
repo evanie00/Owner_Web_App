@@ -3,10 +3,10 @@ import 'package:enayah_project/features/cart/models/cart_model.dart';
 class OrderModel {
   final String orderId;
   final String userId;
-  final List<CartModel> items; // قائمة المنتجات من السلة
+  final List<CartModel> items;
   final double totalPrice;
   final DateTime timestamp;
-  final String status; // حالة الطلب (قيد الانتظار، تم القبول، إلخ)
+  final String status;
 
   OrderModel({
     required this.orderId,
@@ -25,4 +25,25 @@ class OrderModel {
     'timestamp': timestamp.toIso8601String(),
     'status': status,
   };
+
+  factory OrderModel.fromJson(Map<String, dynamic> json) {
+    return OrderModel(
+      orderId: json['orderId'] ?? '',
+
+      userId: json['userId'] ?? '',
+
+      items: (json['items'] as List<dynamic>? ?? [])
+          .map((e) => CartModel.fromJson(e))
+          .toList(),
+
+      totalPrice: (json['totalPrice'] ?? 0).toDouble(),
+
+      timestamp: DateTime.tryParse(
+        json['timestamp'] ?? '',
+      ) ??
+          DateTime.now(),
+
+      status: json['status'] ?? 'قيد الانتظار',
+    );
+  }
 }

@@ -64,4 +64,14 @@ class CartService {
     final List<Map<String, dynamic>> maps = await db.query('cart');
     return List.generate(maps.length, (i) => CartModel.fromJson(maps[i]));
   }
+
+  Future<void> clearCart(String id) async {
+    final db = await database;
+
+    await db.delete(
+      'cart',
+      where: 'userId = ?',
+      whereArgs: [id],
+    );
+  }
 }

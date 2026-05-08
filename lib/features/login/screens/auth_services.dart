@@ -2,10 +2,9 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 class AuthService {
-  static final _auth = FirebaseAuth.instance;
-  static final GoogleSignIn _googleSignIn = GoogleSignIn();
+  static final FirebaseAuth _auth = FirebaseAuth.instance;
 
-  /// 🔹 تسجيل الدخول بالبريد
+  /// تسجيل الدخول بالبريد
   static Future<User?> signIn({
     required String email,
     required String password,
@@ -18,27 +17,33 @@ class AuthService {
     return credential.user;
   }
 
-  /// 🔹 تسجيل الدخول بجوجل (ويب)
+  /// تسجيل الدخول بجوجل
   static Future<User?> signInWithGoogle() async {
-    // تسجيل الدخول بجوجل
-    final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
-    if (googleUser == null) return null;
+    try {
+      final GoogleSignIn googleSignIn = GoogleSignIn.instance;
 
-    final GoogleSignInAuthentication googleAuth =
-    await googleUser.authentication;
+      await googleSignIn.initialize();
 
-    // إنشاء credential
-    final credential = GoogleAuthProvider.credential(
-      accessToken: googleAuth.accessToken,
-      idToken: googleAuth.idToken,
-    );
+      final GoogleSignInAccount googleUser =
+      await googleSignIn.authenticate();
 
-    // تسجيل الدخول في Firebase
-    final userCredential = await _auth.signInWithCredential(credential);
-    return userCredential.user;
+      final googleAuth = googleUser.authentication;
+
+      final credential = GoogleAuthProvider.credential(
+        idToken: googleAuth.idToken,
+      );
+
+      final userCredential =
+      await _auth.signInWithCredential(credential);
+
+      return userCredential.user;
+    } catch (e) {
+      print('Google Sign In Error: $e');
+      return null;
+    }
   }
 
-  /// 🔹 ربط حساب (اختياري)
+  /// ربط حساب
   static Future<void> linkEmailPassword({
     required User user,
     required String email,

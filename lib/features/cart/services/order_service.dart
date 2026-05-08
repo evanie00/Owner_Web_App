@@ -10,7 +10,7 @@ class OrderService {
     await _db.collection("orders").doc().set(order.toJson());
     
     // 2. تفريغ السلة المحلية بعد نجاح الطلب
-    await CartService().removeFromCart(null); 
+    await CartService().removeFromCart(order.userId);
   }
 
   // جلب طلبات المستخدم

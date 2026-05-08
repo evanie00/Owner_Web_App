@@ -1,80 +1,131 @@
 import 'package:enayah_project/core/theme/app_colors.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppTextStyles {
   const AppTextStyles._();
 
+  // =========================
+  // Titles
+  // =========================
+
   static TextStyle title = TextStyle(
-    fontSize: 28,
+    fontSize: 30.sp,
     fontWeight: FontWeight.bold,
-    color: AppColors.black,
-    //letterSpacing: 0,
-    // height: 42,
+    color: AppColors.textPrimary,
+    height: 1.3,
   );
 
   static TextStyle heading = TextStyle(
-    fontSize: 20,
-    fontWeight: FontWeight.bold,
-    color: AppColors.grey2,
-    // height: 30,
+    fontSize: 22.sp,
+    fontWeight: FontWeight.w700,
+    color: AppColors.textPrimary,
+    height: 1.4,
   );
 
   static TextStyle subheading = TextStyle(
-    fontSize: 18,
-    fontWeight: FontWeight.normal,
-    color: AppColors.grey0,
-    letterSpacing: 0,
-    // height: 28,
+    fontSize: 18.sp,
+    fontWeight: FontWeight.w500,
+    color: AppColors.textSecondary,
+    height: 1.5,
   );
 
-  static TextStyle bodyStyle = TextStyle(
-    fontSize: 14,
-    fontWeight: FontWeight.normal,
-    color: AppColors.grey3,
-    // height: 22,
+  // =========================
+  // Body Text
+  // =========================
+
+  static TextStyle body = TextStyle(
+    fontSize: 15.sp,
+    fontWeight: FontWeight.w400,
+    color: AppColors.textPrimary,
+    height: 1.7,
   );
 
-  static TextStyle accuntStyle = TextStyle(
-    fontSize: 15,
-    fontWeight: FontWeight.w600,
-    color: AppColors.grey3,
-
-    // height: 22,
+  static TextStyle bodyMedium = TextStyle(
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w500,
+    color: AppColors.textSecondary,
+    height: 1.6,
   );
+
+  static TextStyle caption = TextStyle(
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w400,
+    color: AppColors.grey500,
+    height: 1.5,
+  );
+
+  static TextStyle hint = TextStyle(
+    fontSize: 15.sp,
+    fontWeight: FontWeight.w400,
+    color: AppColors.grey400,
+  );
+
+  // =========================
+  // Links
+  // =========================
 
   static TextStyle link = TextStyle(
-    fontSize: 14,
-    fontWeight: FontWeight.bold,
-    color: AppColors.info,
-    // height: 18,
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w600,
+    color: AppColors.primaryDark,
+    decoration: TextDecoration.underline,
   );
 
-  static TextStyle captiontext = TextStyle(
-    fontSize: 12,
-    fontWeight: FontWeight.normal,
-    color: AppColors.grey1,
-    // height: 22,
-  );
+  // =========================
+  // Buttons
+  // =========================
 
-  static TextStyle hinttext = TextStyle(
-    fontSize: 16,
-    fontWeight: FontWeight.normal,
-    color: AppColors.grey1,
-  );
-
-  //buttons style
-  static TextStyle smallButtonText = TextStyle(
-    fontSize: 18,
+  static TextStyle button = TextStyle(
+    fontSize: 16.sp,
     fontWeight: FontWeight.bold,
     color: AppColors.white,
-    // height: 1.4,
+    letterSpacing: 0.3,
   );
 
-  static TextStyle largeButtonText = TextStyle(
-    fontSize: 20,
-    fontWeight: FontWeight.normal,
+  static TextStyle largeButton = TextStyle(
+    fontSize: 18.sp,
+    fontWeight: FontWeight.bold,
     color: AppColors.white,
-    // height: 1.4,
+    letterSpacing: 0.5,
   );
+
+  // =========================
+  // Cards / Product
+  // =========================
+
+  static TextStyle productTitle = TextStyle(
+    fontSize: 16.sp,
+    fontWeight: FontWeight.w700,
+    color: AppColors.textPrimary,
+  );
+
+  static TextStyle productPrice = TextStyle(
+    fontSize: 17.sp,
+    fontWeight: FontWeight.bold,
+    color: AppColors.primaryDark,
+  );
+
+  // =========================
+  // Extra
+  // =========================
+
+  static TextStyle appBarTitle = TextStyle(
+    fontSize: 20.sp,
+    fontWeight: FontWeight.bold,
+    color: AppColors.textPrimary,
+  );
+
+  static TextStyle navSelected = TextStyle(
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w600,
+    color: AppColors.primary,
+  );
+
+  static TextStyle navUnselected = TextStyle(
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w400,
+    color: AppColors.grey400,
+  );
+
 }
